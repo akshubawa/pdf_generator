@@ -37,57 +37,64 @@ class PdfService {
 
     pdf.addPage(
       pw.MultiPage(
-        mainAxisAlignment: pw.MainAxisAlignment.start,
-        crossAxisAlignment: pw.CrossAxisAlignment.center,
         pageFormat: PdfPageFormat.a4,
         build: (pw.Context context) {
           const double fontSizeFactor = 0.8;
           return [
-            pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.start,
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
-                  pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                      children: [
-                        pw.Column(
-                            mainAxisAlignment: pw.MainAxisAlignment.start,
-                            crossAxisAlignment: pw.CrossAxisAlignment.start,
-                            children: [
-                              pw.Text(
-                                "AGARWAL PACKERS AND MOVERS INDIA",
-                                style: pw.TextStyle(
-                                    fontSize: 18 * fontSizeFactor,
-                                    fontWeight: pw.FontWeight.bold),
-                              ),
-                              pw.Text(
-                                "Record of Largest Movers. An ISO 9001:2015",
-                                style: pw.TextStyle(
-                                    fontSize: 14 * fontSizeFactor,
-                                    fontWeight: pw.FontWeight.bold),
-                              ),
-                              pw.Text(
-                                "18002707001, 8120087001",
-                                style: pw.TextStyle(
-                                    fontSize: 13 * fontSizeFactor,
-                                    fontWeight: pw.FontWeight.bold),
-                              ),
-                              pw.Text(
-                                "www.agarwalpacker.in | info@agarwalpacker.in",
-                                style: pw.TextStyle(
-                                    fontSize: 12 * fontSizeFactor,
-                                    fontWeight: pw.FontWeight.bold),
-                              ),
-                            ]),
-                        pw.Column(
-                            crossAxisAlignment: pw.CrossAxisAlignment.end,
-                            children: [
-                              pw.Image(pw.MemoryImage(iconImage),
-                                  height: 72, width: 72),
-                              pw.SizedBox(width: 1 * PdfPageFormat.mm),
-                            ]),
-                      ]),
-                ]),
+            pw.Row(children: [
+              pw.Row(children: [
+                pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(
+                        "AGARWAL PACKERS AND MOVERS INDIA",
+                        style: pw.TextStyle(
+                            fontSize: 18 * fontSizeFactor,
+                            fontWeight: pw.FontWeight.bold,
+                            fontStyle: pw.FontStyle.italic),
+                      ),
+                      pw.Text(
+                        "Record of Largest Movers. An ISO 9001:2015",
+                        style: pw.TextStyle(
+                            fontSize: 14 * fontSizeFactor,
+                            fontWeight: pw.FontWeight.bold,
+                            fontStyle: pw.FontStyle.italic),
+                      ),
+                      pw.Text(
+                        "18002707001, 8120087001",
+                        style: pw.TextStyle(
+                            fontSize: 13 * fontSizeFactor,
+                            fontWeight: pw.FontWeight.bold,
+                            fontStyle: pw.FontStyle.italic),
+                      ),
+                      pw.Text(
+                        "www.agarwalpacker.in | info@agarwalpacker.in",
+                        style: pw.TextStyle(
+                            color: PdfColors.red,
+                            fontSize: 12 * fontSizeFactor,
+                            fontWeight: pw.FontWeight.bold,
+                            fontStyle: pw.FontStyle.italic),
+                      ),
+                    ]),
+                pw.SizedBox(width: 12 * PdfPageFormat.mm),
+                pw.Container(
+                  decoration: const pw.BoxDecoration(color: PdfColors.red),
+                  child: pw.Text("Tension Free\nShifting",
+                      style: pw.TextStyle(
+                          color: PdfColors.white,
+                          fontWeight: pw.FontWeight.bold,
+                          fontStyle: pw.FontStyle.italic)),
+                ),
+                pw.SizedBox(width: 5 * PdfPageFormat.mm),
+                pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.end,
+                    children: [
+                      pw.Image(pw.MemoryImage(iconImage),
+                          height: 72, width: 72),
+                      pw.SizedBox(width: 1 * PdfPageFormat.mm),
+                    ]),
+              ]),
+            ]),
             pw.Divider(),
             pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
@@ -95,22 +102,29 @@ class PdfService {
                   pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text(
-                        "QUOTATION",
-                        style: pw.TextStyle(
-                            fontSize: 15 * fontSizeFactor,
-                            fontWeight: pw.FontWeight.bold),
+                      pw.Container(
+                        padding: const pw.EdgeInsets.all(8),
+                        decoration:
+                            const pw.BoxDecoration(color: PdfColors.red),
+                        child: pw.Text(
+                          "QUOTATION",
+                          style: pw.TextStyle(
+                              fontSize: 15 * fontSizeFactor,
+                              fontWeight: pw.FontWeight.bold,
+                              fontStyle: pw.FontStyle.italic,
+                              color: PdfColors.white),
+                        ),
                       ),
                     ],
                   ),
                   pw.Column(
                     mainAxisAlignment: pw.MainAxisAlignment.center,
-                    crossAxisAlignment: pw.CrossAxisAlignment.center,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
                         "Quotation Id: ${uploadedData["Quotation Id"].toString()}",
                         style: pw.TextStyle(
-                            fontSize: 9 * fontSizeFactor,
+                            fontSize: 12 * fontSizeFactor,
                             fontWeight: pw.FontWeight.bold),
                       ),
                       pw.SizedBox(
@@ -119,7 +133,7 @@ class PdfService {
                       pw.Text(
                         "Date: ${uploadedData["Movement Date"].toString()}",
                         style: pw.TextStyle(
-                            fontSize: 9 * fontSizeFactor,
+                            fontSize: 12 * fontSizeFactor,
                             fontWeight: pw.FontWeight.bold),
                       ),
                       pw.SizedBox(
@@ -128,40 +142,50 @@ class PdfService {
                       pw.Text(
                         "Vehicle Type: ${uploadedData["Vehicle Type"].toString()}",
                         style: pw.TextStyle(
-                            fontSize: 9 * fontSizeFactor,
+                            fontSize: 12 * fontSizeFactor,
                             fontWeight: pw.FontWeight.bold),
                       ),
                     ],
                   ),
-                  pw.Column(
-                    mainAxisAlignment: pw.MainAxisAlignment.center,
-                    crossAxisAlignment: pw.CrossAxisAlignment.end,
-                    children: [
-                      pw.Text(
-                        "GST No: 23BYNPA8832JAZ9",
-                        style: pw.TextStyle(
-                            fontSize: 9 * fontSizeFactor,
-                            fontWeight: pw.FontWeight.bold),
-                      ),
-                      pw.SizedBox(
-                        height: 1 * PdfPageFormat.mm,
-                      ),
-                      pw.Text(
-                        "Registration No.: C/891162",
-                        style: pw.TextStyle(
-                            fontSize: 9 * fontSizeFactor,
-                            fontWeight: pw.FontWeight.bold),
-                      ),
-                      pw.SizedBox(
-                        height: 1 * PdfPageFormat.mm,
-                      ),
-                      pw.Text(
-                        "Trade Mark No.: 4001096",
-                        style: pw.TextStyle(
-                            fontSize: 9 * fontSizeFactor,
-                            fontWeight: pw.FontWeight.bold),
-                      ),
-                    ],
+                  pw.Container(
+                    padding: const pw.EdgeInsets.all(8),
+                    decoration: const pw.BoxDecoration(color: PdfColors.red),
+                    child: pw.Column(
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          "GST No: 23BYNPA8832JAZ9",
+                          style: pw.TextStyle(
+                              fontSize: 12 * fontSizeFactor,
+                              fontWeight: pw.FontWeight.bold,
+                              fontStyle: pw.FontStyle.italic,
+                              color: PdfColors.white),
+                        ),
+                        pw.SizedBox(
+                          height: 1 * PdfPageFormat.mm,
+                        ),
+                        pw.Text(
+                          "Registration No.: C/891162",
+                          style: pw.TextStyle(
+                              fontSize: 12 * fontSizeFactor,
+                              fontWeight: pw.FontWeight.bold,
+                              fontStyle: pw.FontStyle.italic,
+                              color: PdfColors.white),
+                        ),
+                        pw.SizedBox(
+                          height: 1 * PdfPageFormat.mm,
+                        ),
+                        pw.Text(
+                          "Trade Mark No.: 4001096",
+                          style: pw.TextStyle(
+                              fontSize: 12 * fontSizeFactor,
+                              fontWeight: pw.FontWeight.bold,
+                              fontStyle: pw.FontStyle.italic,
+                              color: PdfColors.white),
+                        ),
+                      ],
+                    ),
                   ),
                 ]),
             pw.SizedBox(height: 1 * PdfPageFormat.mm),
@@ -208,12 +232,12 @@ class PdfService {
                     ],
                   ),
                   pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.end,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
                         "Address: ${uploadedData["Address"].toString()}",
                         style: pw.TextStyle(
-                            fontSize: 10 * fontSizeFactor,
+                            fontSize: 12 * fontSizeFactor,
                             fontWeight: pw.FontWeight.bold),
                       ),
                       pw.SizedBox(
@@ -222,7 +246,7 @@ class PdfService {
                       pw.Text(
                         "Email: ${uploadedData["Email"].toString()}",
                         style: pw.TextStyle(
-                            fontSize: 10 * fontSizeFactor,
+                            fontSize: 12 * fontSizeFactor,
                             fontWeight: pw.FontWeight.bold),
                       ),
                       pw.SizedBox(
@@ -231,39 +255,82 @@ class PdfService {
                       pw.Text(
                         "Mobile No.: ${uploadedData["Mobile"].toString()}",
                         style: pw.TextStyle(
-                            fontSize: 10 * fontSizeFactor,
+                            fontSize: 12 * fontSizeFactor,
                             fontWeight: pw.FontWeight.bold),
                       ),
                     ],
                   ),
                 ]),
             pw.SizedBox(height: 3 * PdfPageFormat.mm),
-            pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.center,
-              children: [
-                pw.Text("TRANSPORTATION OF USE HOUSEHOLD GOODS & CAR",
-                    style: pw.TextStyle(
-                        fontWeight: pw.FontWeight.bold,
-                        fontSize: 12 * fontSizeFactor)),
-              ],
+            pw.Container(
+              width: double.infinity,
+              decoration: const pw.BoxDecoration(color: PdfColors.red),
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  pw.Text("TRANSPORTATION OF USE HOUSEHOLD GOODS & CAR",
+                      style: pw.TextStyle(
+                          fontWeight: pw.FontWeight.bold,
+                          fontSize: 12 * fontSizeFactor,
+                          fontStyle: pw.FontStyle.italic,
+                          color: PdfColors.white)),
+                ],
+              ),
             ),
             pw.SizedBox(height: 1 * PdfPageFormat.mm),
             pw.Column(
               mainAxisAlignment: pw.MainAxisAlignment.start,
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text("Dear Sir / Madam,",
-                    style: const pw.TextStyle(fontSize: 11 * fontSizeFactor)),
+                pw.RichText(
+                  text: pw.TextSpan(
+                    children: <pw.TextSpan>[
+                      const pw.TextSpan(
+                        text: 'Dear Sir / Madam, \n',
+                        style: pw.TextStyle(
+                          color: PdfColors.red,
+                          fontSize: 11 * fontSizeFactor,
+                        ),
+                      ),
+                      const pw.TextSpan(
+                        text:
+                            'We thank you for your valuable enquiry of transportation household goods from ',
+                        style: pw.TextStyle(
+                          color: PdfColors.black,
+                          fontSize: 11 * fontSizeFactor,
+                        ),
+                      ),
+                      pw.TextSpan(
+                        text: uploadedData["Transport From"].toString(),
+                        style: pw.TextStyle(
+                          color: PdfColors.red,
+                          fontWeight: pw.FontWeight.bold,
+                          fontSize: 11 * fontSizeFactor,
+                        ),
+                      ),
+                      const pw.TextSpan(
+                        text: ' to ',
+                        style: pw.TextStyle(
+                          color: PdfColors.black,
+                          fontSize: 11 * fontSizeFactor,
+                        ),
+                      ),
+                      pw.TextSpan(
+                        text: uploadedData["Transport To"].toString(),
+                        style: pw.TextStyle(
+                          color: PdfColors.red,
+                          fontWeight: pw.FontWeight.bold,
+                          fontSize: 11 * fontSizeFactor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 pw.SizedBox(height: 1 * PdfPageFormat.mm),
                 pw.Text(
-                    "We thank you for your valuable enquiry of transportation houde hold goods and from ${uploadedData["Transport From"].toString()} to ${uploadedData["Transport To"].toString()}",
-                    style: pw.TextStyle(
-                        fontWeight: pw.FontWeight.bold,
-                        fontSize: 11 * fontSizeFactor)),
-                pw.SizedBox(height: 1 * PdfPageFormat.mm),
-                pw.Text(
-                    "We are pleased to quote or rates for the same as under.",
-                    style: const pw.TextStyle(fontSize: 11 * fontSizeFactor)),
+                  "We are pleased to quote our rates for the same as under.",
+                  style: const pw.TextStyle(fontSize: 11 * fontSizeFactor),
+                ),
                 pw.SizedBox(height: 3 * PdfPageFormat.mm),
               ],
             ),
@@ -274,9 +341,10 @@ class PdfService {
               border: pw.TableBorder.all(width: 1, style: pw.BorderStyle.solid),
               headerStyle: pw.TextStyle(
                   fontSize: 10 * fontSizeFactor,
-                  fontWeight: pw.FontWeight.bold),
+                  fontWeight: pw.FontWeight.bold,
+                  color: PdfColors.white),
               headerDecoration: const pw.BoxDecoration(
-                color: PdfColors.grey,
+                color: PdfColors.red,
               ),
               cellHeight: 15.0,
               cellAlignments: {
@@ -286,6 +354,10 @@ class PdfService {
               cellStyle: pw.TextStyle(
                 fontSize: 10 * fontSizeFactor,
                 fontWeight: pw.FontWeight.bold,
+              ),
+              cellPadding: const pw.EdgeInsets.all(5),
+              rowDecoration: const pw.BoxDecoration(
+                color: PdfColors.grey100, // Change the color for the last row
               ),
             ),
             pw.SizedBox(height: 2 * PdfPageFormat.mm),
@@ -297,7 +369,8 @@ class PdfService {
                     pw.Text("TERMS AND CONDITIONS:",
                         style: pw.TextStyle(
                             fontSize: 13 * fontSizeFactor,
-                            fontWeight: pw.FontWeight.bold)),
+                            fontWeight: pw.FontWeight.bold,
+                            color: PdfColors.red)),
                     pw.SizedBox(height: 2 * PdfPageFormat.mm),
                     pw.Text(
                       'a) Packing will be done using the best packing materials (such as brown paper, Cora cloth, bubble wrap, foam, thermocol, polythene, plastic, high quality corrugated rolls, etc.)',
@@ -352,7 +425,7 @@ class PdfService {
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
                   pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    mainAxisAlignment: pw.MainAxisAlignment.end,
                     children: [
                       pw.Text(
                         "Authorized Sign.",
@@ -394,17 +467,23 @@ class PdfService {
                     mainAxisAlignment: pw.MainAxisAlignment.center,
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text(
-                        "Regd Off. : ",
-                        style: pw.TextStyle(
-                            fontSize: 15 * fontSizeFactor,
-                            fontWeight: pw.FontWeight.bold),
+                      pw.Container(
+                        color: PdfColors.red,
+                        padding: const pw.EdgeInsets.all(5),
+                        child: pw.Text(
+                          "Regd Off. : ",
+                          style: pw.TextStyle(
+                              fontSize: 20 * fontSizeFactor,
+                              fontWeight: pw.FontWeight.bold,
+                              fontStyle: pw.FontStyle.italic,
+                              color: PdfColors.white),
+                        ),
                       ),
                     ],
                   ),
                   pw.Column(
                     mainAxisAlignment: pw.MainAxisAlignment.center,
-                    crossAxisAlignment: pw.CrossAxisAlignment.center,
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
                         "Flat No. 176, Rajendra Park, 3rd Floor",
